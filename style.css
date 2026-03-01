@@ -1,0 +1,108 @@
+body {
+      font-family: monospace;
+      background: #000000;
+      color: #eee;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 30px;
+      gap: 30px;
+    }
+
+    h1 { letter-spacing: 3px; font-size: 1.8rem; }
+
+   
+    #pool {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+      padding: 20px;
+      border-color: #444;
+      border-radius: 12px;
+      min-height: 90px;
+      width: 600px;
+      background: #ffffff;
+    }
+
+    
+    .box {
+      width: 60px;
+      height: 60px;
+      border-radius: 8px;
+      border: 2px solid #000000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      font-weight: bold;
+      cursor: grab;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+    .box:active { cursor: grabbing; transform: scale(1.1); }
+    .box.dragging { opacity: 0.3; }
+
+    .box.group-1 { background: #ffffff; border-color: #000000; color: #000000; }
+    .box.group-2 { background: #ffffff; border-color: #000000; color: #000000; }
+    .box.group-3 { background: #ffffff; border-color: #000000; color: #000000; }
+
+  
+    .zones-wrapper {
+      display: flex;
+      gap: 20px;
+    }
+
+    .zone {
+      width: 180px;
+      min-height: 200px;
+      border-radius: 12px;
+      border: 2px dashed;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: background 0.2s;
+      background: #ffffff;
+    }
+
+    .zone h3 {
+      margin: 0 0 6px;
+      font-size: 0.8rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-align: center;
+    }
+
+    .zone .items {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      min-height: 70px;
+      align-content: flex-start;
+    }
+
+    .zone-1 { border-color: #000000; }
+    .zone-2 { border-color: #000000; }
+    .zone-3 { border-color: #000000; }
+
+    .zone-1 h3 { color: #000000; }
+    .zone-2 h3 { color: #000000; }
+    .zone-3 h3 { color: #000000; }
+
+    .zone.over-valid   { background: rgba(255,255,255,0.05); }
+    .zone.over-invalid { background: rgba(255,50,50,0.08);   }
+
+    @keyframes shake {
+      0%,100% { transform:translateX(0); }
+      25%      { transform:translateX(-8px); }
+      75%      { transform:translateX(8px); }
+    }
+    .shake { animation: shake 0.3s ease; }
+
+    #msg {
+      font-size: 0.8rem;
+    color: #ff4444;
+    height: 20px;
+    letter-spacing: 1px;
+  }
